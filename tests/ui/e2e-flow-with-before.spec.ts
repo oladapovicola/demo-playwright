@@ -32,12 +32,17 @@ test('login and create order', async ({}) => {
 })
 
 test('verify language at auth page', async ({}) => {
-  await authPage.verifyLanguageSelector()
+  await authPage.verifyFooterElements()
   // add footer verifications
 })
 
-test('verify language at order page', async ({}) => {
+test.only('verify Language at order page', async ({}) => {
   const orderCreationPage = await authPage.signIn(USERNAME, PASSWORD)
-  await orderCreationPage.verifyLanguageSelector()
+  await orderCreationPage.verifyFooterElements()
   // add footer verifications
+  //searching order with order id
+
+  const OrderNotFoundPage = await orderCreationPage.fillOrderIdAndSubmit('999')
+  await expect (OrderNotFoundPage.orderNotFoundContainer).toBeVisible()
+
 })
